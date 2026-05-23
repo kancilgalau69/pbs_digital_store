@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBS Digital Store v2.0 | Ekosistem Penjualan Digital Terpadu</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --bg-color: #f8fafc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Latar Belakang Dekoratif untuk Efek Glassmorphism */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: #f0f4f8;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+
+        .shape-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background-color: #bae6fd; /* Light Blue */
+        }
+
+        .shape-2 {
+            bottom: -10%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background-color: #bfdbfe; /* Soft Blue */
+        }
+
+        .shape-3 {
+            top: 40%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            background-color: #e0e7ff; /* Indigo tint */
+            transform: translate(-50%, -50%);
+        }
+
+        /* Glassmorphism Classes */
+        .glass-navbar {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Typografi & Utilitas */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .text-primary-custom {
+            color: var(--primary-color) !important;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #1d4ed8;
+            transform: scale(1.02);
+        }
+
+        .btn-outline-custom {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 10px;
+            padding: 8px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .hero-section {
+            padding: 150px 0 100px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255,255,255, 1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Abstrak -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary-custom" href="#">
+                <i class="bi bi-box-seam me-2"></i>PBS Store v2.0
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium">
+                    <li class="nav-item"><a class="nav-link text-dark" href="#about">Kenapa PBS?</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" href="#ecosystem">Ekosistem</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" href="#features">Fitur Utama</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" href="#tech">Teknologi</a></li>
+                </ul>
+                <div class="d-flex ms-lg-4">
+                    <a href="#contact" class="btn btn-primary-custom text-white">Hubungi Kami</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 pe-lg-5">
+                    <span class="badge bg-primary bg-opacity-10 text-primary-custom px-3 py-2 rounded-pill mb-3 fw-semibold">
+                        <i class="bi bi-rocket-takeoff me-1"></i> Telah Hadir Versi 2.0
+                    </span>
+                    <h1 class="display-4 fw-bold lh-sm mb-4">
+                        Platform Penjualan Produk Digital <span class="text-primary-custom">All-in-One</span>
+                    </h1>
+                    <p class="lead text-muted mb-5" style="font-size: 1.1rem; line-height: 1.7;">
+                        Monorepo canggih yang mengintegrasikan Web Store, Bot Telegram, Sistem Reseller otomatis, Program Afiliasi, hingga Blog CMS. Maksimalkan konversi penjualan digital Anda dalam satu ekosistem.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#ecosystem" class="btn btn-primary-custom text-white btn-lg fs-6 px-4 py-3">Jelajahi Ekosistem</a>
+                        <a href="#tech" class="btn btn-outline-custom btn-lg fs-6 px-4 py-3">Lihat Teknologi</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card p-4 position-relative">
+                        <!-- Mockup visualisasi kode / dashboard -->
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                            <div class="d-flex gap-2">
+                                <div class="rounded-circle bg-danger" style="width: 12px; height: 12px;"></div>
+                                <div class="rounded-circle bg-warning" style="width: 12px; height: 12px;"></div>
+                                <div class="rounded-circle bg-success" style="width: 12px; height: 12px;"></div>
+                            </div>
+                            <span class="text-muted small">Status: Realtime Sync Active</span>
+                        </div>
+                        <h5 class="fw-bold mb-3"><i class="bi bi-cart-check text-success me-2"></i>Live Transactions</h5>
+                        <div class="p-3 bg-light bg-opacity-50 rounded mb-2 border">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-semibold">Order #PBS-8271</span>
+                                <span class="badge bg-success bg-opacity-25 text-success">Completed</span>
+                            </div>
+                            <div class="text-muted small mt-1">Midtrans QRIS • Web Store</div>
+                        </div>
+                        <div class="p-3 bg-light bg-opacity-50 rounded mb-2 border">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-semibold">Order #RS-9923</span>
+                                <span class="badge bg-warning bg-opacity-25 text-warning">Pending Payment</span>
+                            </div>
+                            <div class="text-muted small mt-1">Reseller Web • Menunggu Pembayaran</div>
+                        </div>
+                        <div class="p-3 bg-light bg-opacity-50 rounded border">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-semibold">Affiliate Komisi</span>
+                                <span class="text-primary fw-bold">+ Rp 15.000</span>
+                            </div>
+                            <div class="text-muted small mt-1">Ref: A1B2C3D4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mengapa Memilih PBS -->
+    <section id="about" class="pt-0">
+        <div class="container">
+            <div class="text-center mb-5 pb-3">
+                <h2 class="fw-bold">Kenapa Harus PBS Digital Store?</h2>
+                <p class="text-muted">Bukan sekadar toko online biasa, ini adalah mesin bisnis yang bekerja otomatis 24/7.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="glass-card p-4 text-center">
+                        <div class="icon-box mx-auto"><i class="bi bi-robot"></i></div>
+                        <h5 class="fw-bold">Otomatisasi Penuh</h5>
+                        <p class="text-muted small mb-0">Dari checkout QRIS, konfirmasi pembayaran, hingga pengiriman item via Email & Bot Telegram berjalan 100% otomatis.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-4 text-center">
+                        <div class="icon-box mx-auto"><i class="bi bi-diagram-3"></i></div>
+                        <h5 class="fw-bold">Multi-Saluran</h5>
+                        <p class="text-muted small mb-0">Jual produk Anda melalui Toko Web Publik, Reseller Whitelabel, dan Bot Telegram secara bersamaan.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-4 text-center">
+                        <div class="icon-box mx-auto"><i class="bi bi-currency-dollar"></i></div>
+                        <h5 class="fw-bold">Skalabilitas Bisnis</h5>
+                        <p class="text-muted small mb-0">Tingkatkan omset tanpa iklan dengan Sistem Affiliate (komisi otomatis) dan Sistem Reseller bawaan.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-4 text-center">
+                        <div class="icon-box mx-auto"><i class="bi bi-shield-check"></i></div>
+                        <h5 class="fw-bold">Aman & Handal</h5>
+                        <p class="text-muted small mb-0">Dilengkapi proteksi hCaptcha, rate-limiting, purchase debounce, dan database PostgreSQL berkinerja tinggi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ekosistem Monorepo -->
+    <section id="ecosystem">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold">6 Layanan Terpadu dalam<br>Satu <span class="text-primary-custom">Ekosistem</span></h2>
+                    <p class="text-muted">Dibangun menggunakan arsitektur modern (Monorepo), setiap komponen saling tersinkronisasi secara real-time.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- User Web -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-shop text-primary-custom fs-2 me-3"></i>
+                            <h4 class="fw-bold mb-0">User Web Store</h4>
+                        </div>
+                        <p class="text-muted small">Etalase utama untuk pelanggan. Dilengkapi keranjang belanja, checkout QRIS instan, pelacakan order, dan dashboard affiliate. (Next.js 14)</p>
+                    </div>
+                </div>
+                <!-- Telegram Bot -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-telegram text-info fs-2 me-3"></i>
+                            <h4 class="fw-bold mb-0">Bot Telegram</h4>
+                        </div>
+                        <p class="text-muted small">Pembelian cepat langsung dari chat. Berfungsi ganda sebagai penerima notifikasi webhook Midtrans dan meneruskannya ke semua web aplikasi.</p>
+                    </div>
+                </div>
+                <!-- Admin Dashboard -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-speedometer2 text-danger fs-2 me-3"></i>
+                            <h4 class="fw-bold mb-0">Admin Dashboard</h4>
+                        </div>
+                        <p class="text-muted small">Pusat kendali utama (Next.js 16). Kelola produk, stok, pesanan, reseller, tarik saldo affiliate, promo, broadcast, hingga manajemen blog.</p>
+                    </div>
+                </div>
+                <!-- Reseller System -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-people text-warning fs-2 me-3"></i>
+                            <h4 class="fw-bold mb-0">Sistem Reseller</h4>
+                        </div>
+                        <p class="text-muted small">Terdiri dari <b>Reseller Web</b> (toko dinamis berbasis slug) dan <b>Reseller Dashboard</b> (mengatur harga/margin, visibilitas produk, & withdraw).</p>
+                    </div>
+                </div>
+                <!-- Affiliate System -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-link-45deg text-success fs-2 me-3"></i>
+                            <h4 class="fw-bold mb-0">Sistem Affiliate</h4>
+                        </div>
+                        <p class="text-muted small">Pengguna mendapat link unik. Jika terjadi penjualan (Completed), komisi otomatis masuk ke saldo akun affiliate pengguna. Tersedia penarikan (withdraw).</p>
+                    </div>
+                </div>
+                <!-- Blog CMS -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-journal-text text-secondary fs-2 me-3"></i>
+                            <h4 class="fw-bold mb-0">Web Blog (CMS)</h4>
+                        </div>
+                        <p class="text-muted small">Tingkatkan SEO toko Anda. Publikasi artikel Markdown dari Admin, lengkap dengan tombol Share, Related Posts, dan filter kategori di publik.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Fitur Unggulan -->
+    <section id="features" class="bg-white bg-opacity-25">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Fitur <span class="text-primary-custom">Premium</span> Terintegrasi</h2>
+                <p class="text-muted">Tidak perlu langganan layanan pihak ketiga, semuanya sudah ada di dalam sistem.</p>
+            </div>
+
+            <div class="row align-items-center mb-5 pb-4">
+                <div class="col-md-6 order-md-2 mb-4 mb-md-0 pl-md-5">
+                    <h3 class="fw-bold">Sistem Promo & Kupon Dinamis</h3>
+                    <p class="text-muted">Gencarkan marketing Anda dengan 4 tipe promo yang dieksekusi secara instan sebelum pembayaran ke Midtrans:</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <b>Persentase (%):</b> Diskon dengan batas maksimal.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <b>Fixed Nominal:</b> Potongan harga langsung.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <b>Buy X Get Y:</b> Beli produk A, pelanggan otomatis dikirimkan item produk B gratis.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <b>Buy X Get X:</b> Beli kelipatan produk yang sama, gratis ekstra 1 item.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 order-md-1 pe-lg-5">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center bg-light rounded p-3 border mb-3">
+                            <i class="bi bi-ticket-perforated text-primary fs-3 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-0">Kode: FLASHSALE</h6>
+                                <small class="text-muted">Diskon 50% (Max Rp 20.000)</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center bg-light rounded p-3 border">
+                            <i class="bi bi-gift text-danger fs-3 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-0">Kode: BOGOFREE</h6>
+                                <small class="text-muted">Buy 1 Canva Premium, Get 1 Netflix</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row align-items-center mb-5 pb-4">
+                <div class="col-md-6 mb-4 mb-md-0 pe-lg-5">
+                    <h3 class="fw-bold">Broadcast Telegram Massal</h3>
+                    <p class="text-muted">Hubungi seluruh pelanggan Anda secara gratis langsung ke Telegram mereka. Ideal untuk mengumumkan produk baru atau promo spesial.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Format teks kaya (HTML) & Gambar/Foto.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <b>Penjadwalan Otomatis:</b> Atur waktu tayang, bot akan mengeksekusi (Scheduler).</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <b>Smart Delivery:</b> 35ms/pesan, auto-pause anti-ban, dan auto-retry 429.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 ps-md-5">
+                    <div class="glass-card p-4">
+                        <div class="bg-dark rounded-top px-3 py-2 text-white d-flex align-items-center gap-2">
+                            <i class="bi bi-telegram text-info"></i> <small>Bot Telegram</small>
+                        </div>
+                        <div class="bg-white border rounded-bottom p-3">
+                            <div class="d-flex gap-2 mb-3">
+                                <div class="bg-primary text-white p-2 rounded rounded-start-0" style="max-width: 80%;">
+                                    <b>PROMO TERBATAS! 🔥</b><br>
+                                    <small>Gunakan kode MERDEKA untuk diskon 20%. Link: <u>toko.com</u></small>
+                                </div>
+                            </div>
+                            <small class="text-muted d-block text-center mt-2"><i class="bi bi-clock"></i> Scheduled: 12 Aug 10:00</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="row align-items-center">
+                <div class="col-md-6 order-md-2 mb-4 mb-md-0 pl-md-5">
+                    <h3 class="fw-bold">Anti-Flicker & Keamanan Cerdas</h3>
+                    <p class="text-muted">Kami memikirkan detail terkecil untuk mencegah kerugian atau kebingungan sistem.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <b>Stock Stabilization:</b> Sistem Hysteresis 3-sample mencegah flicker stok saat checkout serentak.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <b>Purchase Debounce:</b> Mencegah user (terutama di Telegram) tidak sengaja order ganda akibat layar lagging (Double-tap guard 3 detik).</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <b>Auto-Reserve Item:</b> Stok barang otomatis dikunci saat pembayaran pending, dan dilepas jika kadaluarsa.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 order-md-1 pe-lg-5 text-center">
+                    <div class="glass-card p-4 d-inline-block text-start w-100">
+                         <div class="mb-3">
+                             <label class="form-label fw-bold small text-muted">Proteksi Checkout Aktif</label>
+                             <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                             </div>
+                         </div>
+                         <div class="d-flex align-items-center p-2 bg-light rounded border border-danger border-opacity-25">
+                            <i class="bi bi-shield-lock-fill text-danger fs-4 me-3"></i>
+                            <div>
+                                <small class="fw-bold d-block">hCaptcha & Rate Limiter</small>
+                                <small class="text-muted" style="font-size: 0.75rem;">Mencegah serangan spam checkout dari robot per IP/Email.</small>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-3">Teknologi <span class="text-primary-custom">Modern & Cepat</span></h2>
+            <p class="text-muted mb-5 max-w-2xl mx-auto">Kami tidak menggunakan CMS jadul. Semua dibangun dari awal dengan stack Javascript/Typescript terbaru untuk kecepatan dan reliabilitas maksimal.</p>
+            
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <span class="tech-badge"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Nextjs-logo.svg" width="60" alt="Next.js"> 14 & 16</span>
+                <span class="tech-badge"><i class="bi bi-braces text-primary fs-5"></i> React 18 & 19</span>
+                <span class="tech-badge"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg" width="20" alt="Tailwind"> Tailwind CSS v3 & v4</span>
+                <span class="tech-badge"><i class="bi bi-database-fill text-success fs-5"></i> Supabase (PostgreSQL)</span>
+                <span class="tech-badge"><i class="bi bi-hexagon-fill text-success fs-5"></i> Node.js 20</span>
+                <span class="tech-badge"><i class="bi bi-telegram text-info fs-5"></i> Telegraf (Bot Framework)</span>
+                <span class="tech-badge"><i class="bi bi-credit-card-fill text-primary fs-5"></i> Midtrans Payment Gateway</span>
+                <span class="tech-badge"><i class="bi bi-envelope-fill text-danger fs-5"></i> Resend API (Email)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact CTA -->
+    <section id="contact" class="pb-0">
+        <div class="container mb-5">
+            <div class="glass-card p-5 text-center bg-primary bg-opacity-10 border-primary border-opacity-25">
+                <h2 class="fw-bold mb-3">Siap Mendominasi Penjualan Digital?</h2>
+                <p class="text-muted mb-4 mx-auto" style="max-width: 600px;">
+                    Dapatkan sistem PBS Digital Store v2.0 sekarang dan biarkan otomatisasi bekerja untuk Anda.
+                </p>
+                <button class="btn btn-primary-custom text-white btn-lg px-5 shadow-sm">
+                    <i class="bi bi-whatsapp me-2"></i> Hubungi Developer
+                </button>
+            </div>
+        </div>
+        
+        <footer class="text-center py-4 text-muted border-top bg-white bg-opacity-50">
+            <div class="container">
+                <p class="mb-0 small">&copy; 2026 PBS Digital Store. All rights reserved.</p>
+                <p class="mb-0 small mt-1">Platform Monorepo Modern untuk Penjualan Digital.</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Smooth Scroll Script -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
